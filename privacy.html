@@ -10,7 +10,7 @@
 <!-- The fingerprint of the sources this page was built from. It is how a deploy
      is proven rather than assumed: website/tools/verify.py computes the same
      value locally and compares it against what laytr.app is actually serving. -->
-<meta name="laytr-build" content="9bdda0fbf39e">
+<meta name="laytr-build" content="c265c3c87e2c">
 
 
 <meta property="og:type" content="website">
@@ -28,7 +28,7 @@
 <link rel="icon" href="/assets/brand/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/brand/app-icon-180.png">
 <link rel="manifest" href="/site.webmanifest">
-<link rel="stylesheet" href="/assets/css/laytr.css?v=9bdda0fbf39e">
+<link rel="stylesheet" href="/assets/css/laytr.css?v=c265c3c87e2c">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -77,9 +77,9 @@
   </p>
 
   <p class="catalog" style="margin-top:var(--s-l)">
-    In effect 28 October 2026
+    In effect 26 November 2026
     <span class="catalog__sep">·</span>Applies to Laytr for iPhone and iPad, version 1.0.16, and Laytr for Mac, version 1.1.1
-    <span class="catalog__sep">·</span>And to <a href="#android">Laytr for Android</a>, version 1.0.15
+    <span class="catalog__sep">·</span>And to <a href="#android">Laytr for Android</a>, version 1.0.18
     <span class="catalog__sep">·</span>And to this website
   </p>
 
@@ -475,8 +475,8 @@
     
     <h2 id="android">Laytr for Android</h2>
     <p class="catalog">
-      In effect 28 October 2026
-      <span class="catalog__sep">·</span>Laytr for Android, version 1.0.15
+      In effect 26 November 2026
+      <span class="catalog__sep">·</span>Laytr for Android, version 1.0.18
     </p>
     <p>
       This section describes Laytr for Android and stands on its own. Where the
@@ -491,7 +491,8 @@
         <li>What you save stays on your phone. There is no account, no sign-in, no Laytr server and no profile of you.</li>
         <li>Laytr shows no advertising, does not use the Android advertising identifier, and does no tracking.</li>
         <li>Two diagnostics switches exist in the app. Both are <strong>on by default and can be turned off at any time</strong> in Settings &rarr; Privacy, and neither can ever carry what you saved.</li>
-        <li>Payment is Google Play&rsquo;s. Laytr never sees your card or your Google account.</li>
+        <li>Payment is Google Play&rsquo;s, and Google Play alone decides what you have unlocked. Laytr never sees your card or your Google account.</li>
+        <li>If you buy something, a record of that purchase also goes to <strong>RevenueCat</strong>, a purchases service that keeps our sales figures. It never gets what you saved. There is no switch for it. If you have never bought anything, Laytr never contacts RevenueCat.</li>
       </ul>
     </div>
 
@@ -532,6 +533,11 @@
         <strong>To complete a purchase.</strong> Purchases go through Google
         Play. Laytr never sees or handles your payment details. See Purchases,
         below.
+      </li>
+      <li>
+        <strong>To report a purchase, if you have made one.</strong> Laytr
+        sends a record of it to RevenueCat, and checks in with RevenueCat when
+        you open the app. See Purchases, below.
       </li>
       <li>
         <strong>Diagnostics and install source, unless you switch them
@@ -587,6 +593,24 @@
       these reports can see the IP address they came from.
     </p>
     <p>
+      If you have bought something, this random identifier is also given to
+      RevenueCat while usage sharing is on, so that our purchase figures and
+      our usage counts can be read together. It is given only while you have
+      a purchase, and only while the switch is on. Switching usage sharing off
+      tells RevenueCat to remove it, and that removal is sent only if the
+      identifier was ever given. If your purchase has ended since (a
+      subscription you let lapse, or a refund) and RevenueCat may still hold
+      the identifier, Laytr starts RevenueCat&rsquo;s code once, when you
+      switch off or the next time you open the app, just to remove it. Its
+      code makes its usual start-up requests then too, described under
+      Purchases, but sends no purchase. RevenueCat&rsquo;s own record of your
+      purchase stays, so if you switch sharing back on, the new identifier is
+      attached to that same purchase record. If you uninstall Laytr or clear
+      its data before switching off, Laytr can no longer reach that record;
+      write to us and we will have the identifier removed. See Purchases,
+      below.
+    </p>
+    <p>
       Also while usage sharing is on, once per installation, Laytr asks Google
       Play which link or campaign brought you to Laytr. Play records this when
       you install from a link. Laytr keeps three short fields from it &mdash;
@@ -617,10 +641,12 @@
 
     <h3>Advertising and tracking, on Android</h3>
     <p>
-      There is none. Laytr for Android contains no advertising code, sells
-      nothing to data brokers, does not track you across apps or websites, and
-      does not use the Android advertising identifier or ask for the permission
-      to read it.
+      There is none. Laytr for Android shows no ads, sells nothing to data
+      brokers, does not track you across apps or websites, and does not use the
+      Android advertising identifier or ask for the permission to read it.
+      RevenueCat&rsquo;s code, which Laytr includes for purchases, comes with a
+      Google library that can read that identifier. Laytr turns that
+      collection off, so RevenueCat is never sent it.
     </p>
 
     <h3>Permissions Laytr asks for on Android</h3>
@@ -673,13 +699,61 @@
       Payment is handled entirely by Google Play. Laytr asks Google Play which
       purchases you have, checks Google&rsquo;s signature on that answer on your
       phone, and keeps what is unlocked on your phone. It never receives your
-      name, card, billing address or Google account. There is no Laytr server and
-      no other purchase service in the path. Refunds, renewals and cancellations
-      are managed in Google Play, under Payments &amp; subscriptions, not by us.
-      While usage sharing is on, Laytr counts which plan card you chose
-      (monthly, annual or lifetime) and whether the purchase completed, was
-      cancelled or failed &mdash; never a price, an order number or a payment
-      detail.
+      name, card, billing address or Google account. There is no Laytr server.
+      Refunds, renewals and cancellations are managed in Google Play, under
+      Payments &amp; subscriptions, not by us.
+    </p>
+    <p>
+      From version 1.0.18 on, a record of each purchase also goes to
+      <strong>RevenueCat</strong> (RevenueCat, Inc.), a purchases service that
+      keeps our sales figures on our behalf. It reports to us and decides
+      nothing: what the app unlocks is still decided by Google Play&rsquo;s
+      signed answer, checked on your phone. RevenueCat receives:
+    </p>
+    <ul>
+      <li>the purchase as Google Play describes it: its purchase token, which plan, the price and the currency</li>
+      <li>a <strong>random identifier</strong> RevenueCat&rsquo;s code makes up for your installation &mdash; not your name, not your Google account, not your Android ID and not the advertising identifier</li>
+      <li>your phone&rsquo;s make and model, its Android version and language settings, and which version of Laytr you have, plus the IP address the request came from, as with any request to any server</li>
+      <li>the requests its code makes by itself each time it starts: one for its settings, one for the purchases it knows you have, and one for the plans on offer</li>
+      <li>the random identifier from usage sharing, but only while that switch is on (see above)</li>
+    </ul>
+    <p>
+      It never receives your name, card, billing address, Google account or
+      anything you saved. It does not use any of this for tracking or
+      advertising. RevenueCat&rsquo;s identifier is kept only in Laytr&rsquo;s
+      own storage on your phone, not in your Google account, so uninstalling
+      Laytr removes it.
+    </p>
+    <p>
+      Only people who have bought something are ever in touch with RevenueCat.
+      If you have never made a purchase, Laytr never contacts it. While you
+      have a purchase, Laytr sends it the purchase and then checks in with it
+      when you open the app. After a purchase has ended, Laytr contacts it
+      only for the one removal described under Optional diagnostics, and only
+      if it is needed. Google Play also tells RevenueCat directly when a
+      subscription renews or a purchase is refunded. If you bought before version 1.0.18, your
+      purchase is sent the first time you open 1.0.18 or later. Nothing is
+      sent to RevenueCat while you save, read, search or export.
+    </p>
+    <p>
+      There is no switch for this. RevenueCat is how we know what has been
+      sold, so a purchase always comes with a record there. The &ldquo;Share
+      anonymous usage&rdquo; switch decides only whether RevenueCat is also
+      given the random identifier from usage sharing. All of it goes to
+      RevenueCat&rsquo;s own servers, always over an encrypted connection.
+    </p>
+    <p>
+      Separately, while usage sharing is on, Laytr itself counts which plan
+      card you chose (monthly, annual or lifetime) and whether the purchase
+      completed, was cancelled or failed. Those counts go to PostHog with the
+      other usage events, and the app never adds a price, an order number or a
+      payment detail to them. RevenueCat itself passes nothing to PostHog.
+    </p>
+    <p>
+      RevenueCat may also tell Singular, our campaign measurement service,
+      that a purchase happened, with the plan and the price. Laytr for
+      Android does not include Singular and gives it no identifier for you,
+      no name, no e-mail and nothing you saved.
     </p>
     <p>
       Laytr may ask Google Play to show its own rating sheet. Google decides
@@ -692,7 +766,10 @@
       saves go to Recently Deleted and are recoverable for 30 days before being
       removed permanently, files included. Uninstalling Laytr removes all of it.
       Optional diagnostics data is retained by our processors for no longer than
-      12 months, and is deleted sooner on request.
+      12 months, and is deleted sooner on request. The purchase record
+      RevenueCat holds is kept for as long as the purchase exists, so that
+      renewals and refunds can be matched to it, and is deleted on request.
+      Google Play&rsquo;s own purchase record is Google&rsquo;s.
     </p>
     <ul>
       <li>
@@ -702,18 +779,37 @@
       </li>
       <li>
         <strong>Deletion is in your hands.</strong> Delete a save, or delete the
-        app, and it is gone. There is no copy with us to ask us to delete.
+        app, and it is gone. None of what you save is ever copied to us, so
+        there is no copy of it to ask us to delete.
+      </li>
+      <li>
+        <strong>For the purchase record held by RevenueCat</strong>, write to
+        <a href="mailto:support@laytr.app">support@laytr.app</a>
+        and we will have it deleted. Because the identifier is random, tell us
+        roughly when you bought and on which plan so it can be found.
       </li>
       <li>
         <strong>For diagnostics data</strong>, switching &ldquo;Share anonymous
         usage&rdquo; off deletes the random identifier immediately and severs
-        the link between past and future events. To ask us to delete diagnostics
+        the link between past and future events in PostHog. If you have bought
+        something, RevenueCat&rsquo;s purchase record is not deleted by the
+        switch, as described under Purchases. To ask us to delete diagnostics
         we have already received, write to
         <a href="mailto:support@laytr.app">support@laytr.app</a>.
         Because the identifier is random and Laytr does not show it, we may not
         be able to find yours, and we will tell you so if that is the case.
       </li>
     </ul>
+
+    <h3>International transfers, on Android</h3>
+    <p>
+      What you save does not travel, because it does not leave your phone.
+      Optional diagnostics are processed by PostHog and Sentry on
+      infrastructure that may be outside your country, and the purchase record
+      described under Purchases is processed by RevenueCat on infrastructure in
+      the <strong>United States</strong>, each under the transfer safeguards in
+      its agreement with us.
+    </p>
 
     <h3>Children, on Android</h3>
     <p>
@@ -803,7 +899,7 @@
     </div>
   </div>
 </footer>
-<script src="/assets/js/ledger.js?v=9bdda0fbf39e" defer></script>
+<script src="/assets/js/ledger.js?v=c265c3c87e2c" defer></script>
 
 </body>
 </html>
