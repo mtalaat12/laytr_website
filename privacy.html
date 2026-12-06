@@ -10,7 +10,7 @@
 <!-- The fingerprint of the sources this page was built from. It is how a deploy
      is proven rather than assumed: website/tools/verify.py computes the same
      value locally and compares it against what laytr.app is actually serving. -->
-<meta name="laytr-build" content="c265c3c87e2c">
+<meta name="laytr-build" content="b7ff4e9779f2">
 
 
 <meta property="og:type" content="website">
@@ -28,7 +28,7 @@
 <link rel="icon" href="/assets/brand/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/brand/app-icon-180.png">
 <link rel="manifest" href="/site.webmanifest">
-<link rel="stylesheet" href="/assets/css/laytr.css?v=c265c3c87e2c">
+<link rel="stylesheet" href="/assets/css/laytr.css?v=b7ff4e9779f2">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -77,9 +77,9 @@
   </p>
 
   <p class="catalog" style="margin-top:var(--s-l)">
-    In effect 26 November 2026
+    In effect 6 December 2026
     <span class="catalog__sep">·</span>Applies to Laytr for iPhone and iPad, version 1.0.16, and Laytr for Mac, version 1.1.1
-    <span class="catalog__sep">·</span>And to <a href="#android">Laytr for Android</a>, version 1.0.18
+    <span class="catalog__sep">·</span>And to <a href="#android">Laytr for Android</a>, version 1.0.19
     <span class="catalog__sep">·</span>And to this website
   </p>
 
@@ -177,8 +177,10 @@
         
         The purchase step is run on our behalf by RevenueCat, a purchases
         processor, which is described under Purchases below. It is not
-        optional: it is the thing that performs the purchase, so it is used
-        exactly when you buy something and never otherwise.
+        optional: it is the thing that performs the purchase. Its code also
+        starts each time you open Laytr on iPhone or iPad, whether or not you
+        have bought anything, to see which plans are on offer and whether you
+        have an active purchase.
         
       </li>
       <li>
@@ -368,9 +370,12 @@
     </p>
     <p>
       There is no switch for this, and it would be misleading to offer one:
-      RevenueCat is what performs the purchase, so it is involved exactly when
-      you buy something and at no other time. Nothing is sent to it while you
-      save, read, search or export.
+      RevenueCat is what performs the purchase. Laytr for iPhone and iPad
+      starts RevenueCat&rsquo;s code each time you open the app, for everyone,
+      whether or not you have bought anything. It then asks RevenueCat which
+      plans are on offer and whether your installation has an active
+      purchase, sending the random identifier and the device id described
+      above. Nothing is sent to it while you save, read, search or export.
       
       
     </p>
@@ -475,8 +480,8 @@
     
     <h2 id="android">Laytr for Android</h2>
     <p class="catalog">
-      In effect 26 November 2026
-      <span class="catalog__sep">·</span>Laytr for Android, version 1.0.18
+      In effect 6 December 2026
+      <span class="catalog__sep">·</span>Laytr for Android, version 1.0.19
     </p>
     <p>
       This section describes Laytr for Android and stands on its own. Where the
@@ -600,15 +605,19 @@
       tells RevenueCat to remove it, and that removal is sent only if the
       identifier was ever given. If your purchase has ended since (a
       subscription you let lapse, or a refund) and RevenueCat may still hold
-      the identifier, Laytr starts RevenueCat&rsquo;s code once, when you
-      switch off or the next time you open the app, just to remove it. Its
-      code makes its usual start-up requests then too, described under
-      Purchases, but sends no purchase. RevenueCat&rsquo;s own record of your
-      purchase stays, so if you switch sharing back on, the new identifier is
-      attached to that same purchase record. If you uninstall Laytr or clear
-      its data before switching off, Laytr can no longer reach that record;
-      write to us and we will have the identifier removed. See Purchases,
-      below.
+      the identifier, Laytr starts RevenueCat&rsquo;s code when you switch
+      off, and again each time you open the app until RevenueCat has
+      confirmed the removal, just to remove it. Its code makes its usual
+      start-up requests then too, described under Purchases, but sends no
+      purchase. The removal usually reaches RevenueCat within a minute. If
+      Laytr is closed at the very moment you switch off, the removal is sent
+      the next time you open Laytr. In version 1.0.18 such a removal could be
+      lost; it is sent the first time you open 1.0.19 or later.
+      RevenueCat&rsquo;s own record of your purchase stays, so if you switch
+      sharing back on, the new identifier is attached to that same purchase
+      record. If you uninstall Laytr or clear its data before switching off,
+      Laytr can no longer reach that record. Either way, you can write to us
+      and we will have the identifier removed. See Purchases, below.
     </p>
     <p>
       Also while usage sharing is on, once per installation, Laytr asks Google
@@ -729,8 +738,8 @@
       If you have never made a purchase, Laytr never contacts it. While you
       have a purchase, Laytr sends it the purchase and then checks in with it
       when you open the app. After a purchase has ended, Laytr contacts it
-      only for the one removal described under Optional diagnostics, and only
-      if it is needed. Google Play also tells RevenueCat directly when a
+      only to remove the identifier, as described under Optional diagnostics,
+      and only until that removal is confirmed. Google Play also tells RevenueCat directly when a
       subscription renews or a purchase is refunded. If you bought before version 1.0.18, your
       purchase is sent the first time you open 1.0.18 or later. Nothing is
       sent to RevenueCat while you save, read, search or export.
@@ -899,7 +908,7 @@
     </div>
   </div>
 </footer>
-<script src="/assets/js/ledger.js?v=c265c3c87e2c" defer></script>
+<script src="/assets/js/ledger.js?v=b7ff4e9779f2" defer></script>
 
 </body>
 </html>
